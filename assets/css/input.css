@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Preline variants + scan Preline JS for class names */
+@import "../../node_modules/preline/variants.css";
+@source "../../node_modules/preline/dist/*.js";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, sans-serif;
+
+  /* Teal */
+  --color-primary-50: #e6fbf8;
+  --color-primary-100: #c4f4ec;
+  --color-primary-200: #8fe6d9;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  /* Violet */
+  --color-secondary-50: #f1edff;
+  --color-secondary-100: #e0d8ff;
+  --color-secondary-500: #7c5cff;
+  --color-secondary-600: #6a45f0;
+  --color-secondary-700: #5532d4;
+  /* Coral */
+  --color-accent-50: #fff0ec;
+  --color-accent-100: #ffdcd3;
+  --color-accent-500: #ff6b4a;
+  --color-accent-600: #ee5433;
+  /* Sun */
+  --color-sun-50: #fff7e0;
+  --color-sun-100: #ffeab0;
+  --color-sun-500: #ffb400;
+  --color-sun-600: #e69f00;
+  /* Sky */
+  --color-sky-50: #e8f4ff;
+  --color-sky-100: #cde7ff;
+  --color-sky-500: #2f9bff;
+  --color-sky-600: #1b82e6;
+
+  --color-ink: #10233a;
+  --color-muted: #5d6b7e;
+  --color-navy: #0b1b33;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { @apply font-sans text-muted antialiased bg-white; overflow-x: clip; }
+  h1, h2, h3, h4, h5 { @apply font-display text-ink font-bold; }
+
+  /* every clickable thing gets a pointer cursor */
+  a, button, summary, select, label[for],
+  [role="button"], [role="tab"], [data-hs-overlay], [data-hs-collapse], [data-dd],
+  input[type="submit"], input[type="button"], input[type="checkbox"],
+  input[type="radio"], input[type="date"],
+  .swiper-pagination-bullet {
+    cursor: pointer;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Swiper pagination */
+.swiper-pagination-bullet { background: #6a45f0; opacity: .35; width: 10px; height: 10px; }
+.swiper-pagination-bullet-active { background: #ff6b4a; opacity: 1; width: 28px; border-radius: 9999px; }
